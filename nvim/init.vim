@@ -181,3 +181,8 @@ augroup END
 " EOF
 
 autocmd BufNewFile,BufRead *.ts set filetype=typescriptreact
+
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" herdr のペイン移動との統合 (ctrl+h/j/k/l)
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+source ~/.config/nvim/lua/_herdr_navigator.lua

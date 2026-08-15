@@ -29,11 +29,13 @@ zoom = "prefix+z"
 # tmux: prefix + d / detach-client
 detach = "prefix+d"
 
-# tmux: prefix + h/j/k/l + vim-tmux-navigator
-focus_pane_left = "ctrl+h"
-focus_pane_down = "ctrl+j"
-focus_pane_up = "ctrl+k"
-focus_pane_right = "ctrl+l"
+# tmux: prefix + h/j/k/l
+# ctrl+h/j/k/l は素の focus_pane_* ではなく下の [[keys.command]] に渡す。
+# (vim-tmux-navigator と同じく nvim にいるときは nvim 側へ転送したいため)
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
 
 # tmux: prefix + p / prefix + n
 previous_tab = "prefix+p"
@@ -41,6 +43,29 @@ next_tab = "prefix+n"
 
 # tmux has no resize-mode equivalent here.
 resize_mode = ""
+
+# tmux の vim-tmux-navigator 相当。
+# herdr-nav がフォーカス中ペインのプロセスを見て、
+# nvim ならキーをそのまま nvim に転送し、それ以外ならペイン移動する。
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "/Users/kukita.yusuke/dotfiles/herdr/bin/herdr-nav left ctrl+h"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "/Users/kukita.yusuke/dotfiles/herdr/bin/herdr-nav down ctrl+j"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "/Users/kukita.yusuke/dotfiles/herdr/bin/herdr-nav up ctrl+k"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "/Users/kukita.yusuke/dotfiles/herdr/bin/herdr-nav right ctrl+l"
 
 [ui.sound]
 enabled = false
