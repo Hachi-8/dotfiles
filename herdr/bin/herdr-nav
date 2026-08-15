@@ -1,0 +1,26 @@
+#!/bin/sh
+# vim-tmux-navigator 相当の挙動を herdr で再現する。
+#
+# tmux では `if-shell "$is_vim" "send-keys C-h" "select-pane -L"` で
+# フォーカス中ペインが vim かどうかを見て転送/ペイン移動を切り替えていた。
+# herdr には条件付きキーバインドがないので、config.toml の
+# [[keys.command]] からこのスクリプトを呼んで同じ分岐をする。
+#
+# usage: herdr-nav <direction> <key>
+#   direction: left | down | up | right
+#   key:       herdr pane send-keys に渡すキー名 (ctrl+h など)
+set -eu
+
+direction=$1
+key=$2
+
+# ターゲット省略で UI フォーカス中のペインが返る。pane_id も一緒に取れるので1回で済む。
+info=$(herdr pane process-info 2>/dev/null) || info=''
+pane=$(printf '%s' "$info" | sed -n 's/.*"pane_id":"\([^"]*\)".*/\1/p')
+
+if [ -n "$pane" ] &&
+  printf '%s' "$info" | grep -Eq '"name":"(n?vim|n?vimdiff|view|fzf)"'; then
+  herdr pane send-keys "$pane" "$key" >/dev/null 2>&1
+else
+  herdr pane focus --direction "$direction" >/dev/null 2>&1
+fi

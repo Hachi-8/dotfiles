@@ -31,7 +31,7 @@ link nvim/coc-settings.json ~/.config/nvim/coc-settings.json
 link nvim/lua ~/.config/nvim/lua
 link nvim/dein.toml ~/.config/nvim/dein.toml
 link nvim/dein_lazy.toml ~/.config/nvim/dein_lazy.toml
-# link nvim/formatter ~/.config/nvim/formatter 
+link nvim/formatter ~/.config/nvim/formatter 
 # これだめっぽい、無限ループのリンクになる
 
 # git
