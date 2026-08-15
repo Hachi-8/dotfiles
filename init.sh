@@ -23,7 +23,7 @@ link tmux/tmux.conf ~/.tmux.conf
 
 # herdr
 link herdr/config.toml ~/.config/herdr/config.toml
-
+link herdr/bin/herdr-nav ~/.config/herdr/bin/herdr-nav
 
 # nvim
 link nvim/init.vim ~/.config/nvim/init.vim

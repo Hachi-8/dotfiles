@@ -50,22 +50,22 @@ resize_mode = ""
 [[keys.command]]
 key = "ctrl+h"
 type = "shell"
-command = "/Users/kukita.yusuke/dotfiles/herdr/bin/herdr-nav left ctrl+h"
+command = "~/.config/herdr/bin/herdr-nav left ctrl+h"
 
 [[keys.command]]
 key = "ctrl+j"
 type = "shell"
-command = "/Users/kukita.yusuke/dotfiles/herdr/bin/herdr-nav down ctrl+j"
+command = "~/.config/herdr/bin/herdr-nav down ctrl+j"
 
 [[keys.command]]
 key = "ctrl+k"
 type = "shell"
-command = "/Users/kukita.yusuke/dotfiles/herdr/bin/herdr-nav up ctrl+k"
+command = "~/.config/herdr/bin/herdr-nav up ctrl+k"
 
 [[keys.command]]
 key = "ctrl+l"
 type = "shell"
-command = "/Users/kukita.yusuke/dotfiles/herdr/bin/herdr-nav right ctrl+l"
+command = "~/.config/herdr/bin/herdr-nav right ctrl+l"
 
 [ui.sound]
 enabled = false
