@@ -2,5 +2,13 @@
 .vim/
 .claude/
 CLAUDE.md
+AGENTS.md
 .mcp.json
 .playwright-mcp
+
+# Agent CLI local state / scratch
+.codex/
+.copilot/
+
+# Personal hook overrides
+lefthook-local.yml
