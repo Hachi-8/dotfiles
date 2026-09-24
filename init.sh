@@ -34,6 +34,9 @@ link nvim/dein_lazy.toml ~/.config/nvim/dein_lazy.toml
 link nvim/formatter ~/.config/nvim/formatter 
 # これだめっぽい、無限ループのリンクになる
 
+# mise
+link mise/config.toml ~/.config/mise/config.toml
+
 # git
 link git/gitignore_global ~/.config/git/ignore
 git config --global core.excludesfile ~/.config/git/ignore

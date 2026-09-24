@@ -1,0 +1,5 @@
+[tools]
+go = "latest"
+mysql = "8.4.11"
+node = "latest"
+php = "latest"
