@@ -4,7 +4,7 @@ macOS と WSL(Ubuntu など)で共通に使う設定。PC ごとにブランチ�
 
 ## Usage
 1. このリポジトリを `~/dotfiles` に clone する
-2. (仕事用 Mac のみ)非公開の `dotfiles-private` を `~/dotfiles-private` に clone する
+2. (仕事用 Mac など)非公開の `dotfiles-private` を `~/dotfiles-private` に clone し、使うまとまりの名前を `~/.dotfiles_profile` に書く(例: `echo work > ~/.dotfiles_profile`)
 3. `./init.sh` を実行する
 4. (macOS のみ)`brew bundle --file=~/dotfiles/Brewfile` でアプリを入れる
 
