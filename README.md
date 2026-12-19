@@ -1,10 +1,20 @@
 # dotfiles
 
+macOS と WSL(Ubuntu など)で共通に使う設定。PC ごとにブランチは分けず、`main` だけを使う。
+
 ## Usage
-1. clone this repository
-2. run init.sh
+1. このリポジトリを `~/dotfiles` に clone する
+2. (仕事用 Mac のみ)非公開の `dotfiles-private` を `~/dotfiles-private` に clone する
+3. `./init.sh` を実行する
+4. (macOS のみ)`brew bundle --file=~/dotfiles/Brewfile` でアプリを入れる
 
-## Details
+## OS ごとの違い
+- `init.sh` が OS を見て出し分ける。AeroSpace・SketchyBar は macOS だけ
+- WSL では、Windows 側の Alacritty に設定をコピーするか聞かれる
 
-### zsh
-- If you wanna custom aliases, you can place .alias_local file in HOME directory and zshrc is gonna load it automatically
+## PC ごとの設定
+公開できないもの・その PC だけのものは、リポジトリに入れずに次のファイルに書く。あれば自動で読まれる。
+
+- `~/.zprofile_local`, `~/.zshenv_local.zsh`, `~/.zshrc_local.zsh`: zsh
+- `~/.alias_local`: エイリアス
+- `~/.config/nvim/local.lua`: nvim(DB の接続先、Xdebug の設定など)

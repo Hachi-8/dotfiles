@@ -4,23 +4,7 @@ dap.adapters.php = {
   command = "node",
   args = { os.getenv("HOME") .. "/debug/vscode-php-debug/out/phpDebug.js" },
 }
-dap.configurations.php = {
-  {
-    type = "php",
-    request = "launch",
-    name = "Listen for Xdebug",
-    port = 9003,
-    hostname = "localhost",
-    pathMappings = {
-      ['/mnt/bizcloud'] = "${workspaceFolder}"
-    },
-    xdebugSettings = {
-      max_data = 1024,
-      max_children = 128,
-      max_depth = 5
-    }
-  },
-}
+-- dap.configurations.php はプロジェクトごとに違うので ~/.config/nvim/local.lua で設定する
 
 dap.adapters.cppdbg = {
   id = 'cppdbg',

@@ -24,9 +24,7 @@ endif
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 let s:python3_path = trim(system('which python3'))
 let g:python3_dir = fnamemodify(s:python3_path, ':h')
-let s:python3_dir_venv = '~/projects/jobcan-inv/bin'
-" let g:python3_host_prog = g:python3_dir . '/python3'
-let g:python3_host_prog = s:python3_dir_venv . '/python3'
+let g:python3_host_prog = g:python3_dir . '/python3'
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Set dein base/source/runtime path (required)
@@ -189,3 +187,8 @@ source ~/.config/nvim/lua/_herdr_navigator.lua
 
 " 選択範囲にコメントを付けて Claude のペインへ送る (<leader>;)
 source ~/.config/nvim/lua/_claude_review.lua
+
+" PC ごとの設定(仕事用は dotfiles-private から ~/.config/nvim/local.lua にリンクされる)
+if filereadable(expand('~/.config/nvim/local.lua'))
+  luafile ~/.config/nvim/local.lua
+endif

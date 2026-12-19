@@ -21,9 +21,6 @@ link starship/starship.toml ~/.config/starship.toml
 # tmux
 link tmux/tmux.conf ~/.tmux.conf
 
-# aeroSpace
-link aeroSpace/config.toml  ~/.aerospace.toml
-
 # herdr
 link herdr/config.toml ~/.config/herdr/config.toml
 link herdr/bin/herdr-nav ~/.config/herdr/bin/herdr-nav
@@ -34,8 +31,7 @@ link nvim/coc-settings.json ~/.config/nvim/coc-settings.json
 link nvim/lua ~/.config/nvim/lua
 link nvim/dein.toml ~/.config/nvim/dein.toml
 link nvim/dein_lazy.toml ~/.config/nvim/dein_lazy.toml
-link nvim/formatter ~/.config/nvim/formatter 
-# これだめっぽい、無限ループのリンクになる
+link nvim/formatter ~/.config/nvim/formatter
 
 # mise
 link mise/config.toml ~/.config/mise/config.toml
@@ -49,6 +45,19 @@ link lazygit/config.yml ~/.config/lazygit/config.yml
 
 # alacritty
 link alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
+
+# macOS だけで使うもの(ウィンドウ管理とメニューバー)
+if [ "$(uname)" = "Darwin" ]; then
+  link aeroSpace/config.toml ~/.aerospace.toml
+  link aeroSpace/jump-unread.sh ~/.config/aerospace/jump-unread.sh
+  link sketchybar ~/.config/sketchybar
+  echo "アプリは brew bundle --file=$DOTFILES_DIR/Brewfile で入る"
+fi
+
+# 仕事用など公開できない設定。~/dotfiles-private に clone してあるときだけ
+if [ -x "$HOME/dotfiles-private/init.sh" ]; then
+  "$HOME/dotfiles-private/init.sh"
+fi
 
 if [ -f /proc/sys/fs/binfmt_misc/WSLInterop ]; then
   echo "--------------------"

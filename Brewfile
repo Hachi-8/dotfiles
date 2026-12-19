@@ -75,18 +75,14 @@ brew "zoxide"
 # Lightweight window border system for macOS (JankyBorders)
 tap "felixkratz/formulae"
 brew "felixkratz/formulae/borders"
+# Custom macOS menu bar (workspaces and unread badges)
+brew "felixkratz/formulae/sketchybar"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
-# Universal database tool and SQL client
-cask "dbeaver-community"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Meet, chat, call, and collaborate in just one place
-cask "microsoft-teams"
-# Replacement for Docker Desktop
-cask "orbstack"
 # Tool to reverse the direction of scrolling
 cask "scroll-reverser"
 mas "GarageBand", id: 682658836
