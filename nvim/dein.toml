@@ -1,12 +1,12 @@
 [[plugins]]
-repo = 'Shougo/pum.vim'
+repo = "Shougo/pum.vim"
 
 ############################################################
-# Lua 
+# Lua
 #   local = require('~~')ができるようになるやつ
 ############################################################
 [[plugins]]
-repo = 'nvim-lua/plenary.nvim'
+repo = "nvim-lua/plenary.nvim"
 merged = false
 
 ############################################################
@@ -20,46 +20,47 @@ merged = false
 # '''
 
 [[plugins]]
-repo = 'lambdalisue/fern.vim'
+repo = "lambdalisue/fern.vim"
 hook_add = '''
   nnoremap <silent> <C-n> :Fern . -drawer -reveal=% -toggle -width=40<CR>
   nnoremap <silent> <Leader><C-n> :Fern %:h -drawer -reveal=% -toggle -width=40<CR>
 '''
 
 [[plugins]]
-repo = 'lambdalisue/nerdfont.vim'
+repo = "lambdalisue/nerdfont.vim"
 
 [[plugins]]
-repo = 'lambdalisue/fern-renderer-nerdfont.vim'
-depends = 'lambdalisue/nerdfont.vim lambdalisue/fern.vim'
+repo = "lambdalisue/fern-renderer-nerdfont.vim"
+depends = "lambdalisue/nerdfont.vim lambdalisue/fern.vim"
 hook_add = '''
     let g:fern#renderer = 'nerdfont'
 '''
+
 ############################################################
 # Icon
 ############################################################
 [[plugins]]
-repo = 'ryanoasis/vim-devicons'
+repo = "ryanoasis/vim-devicons"
 hook_add = '''
     let g:webdevicons_enable_nerdtree = 1
     let g:webdevicons_conceal_nerdtree_brackets = 1
 '''
 
 [[plugins]]
-repo = 'nvim-tree/nvim-web-devicons'
+repo = "nvim-tree/nvim-web-devicons"
 
 ############################################################
 # Filnder
 # let g:fzf_vim.preview_window = ['up, 50%']
 ############################################################
 [[plugins]]
-repo = 'junegunn/fzf'
-build = './install --bin'
+repo = "junegunn/fzf"
+build = "./install --bin"
 merged = false
 
 [[plugins]]
-repo = 'junegunn/fzf.vim'
-depends = 'junegunn/fzf'
+repo = "junegunn/fzf.vim"
+depends = "junegunn/fzf"
 hook_add = '''
     nnoremap <silent> <C-f> :Files<CR>
     nnoremap <silent> <Leader>f :Ag<CR>
@@ -72,7 +73,7 @@ hook_add = '''
 # Statusline
 ############################################################
 [[plugins]]
-repo = 'nvim-lualine/lualine.nvim'
+repo = "nvim-lualine/lualine.nvim"
 hook_add = '''
     source ~/.config/nvim/lua/_status_line.lua
 '''
@@ -80,8 +81,8 @@ hook_add = '''
 ############################################################
 # Colorscheme
 ############################################################
-#[[plugins]]
-#repo = 'cocopon/iceberg.vim'
+# [[plugins]]
+# repo = 'cocopon/iceberg.vim'
 #
 # [[plugins]]
 # repo = 'rebelot/kanagawa.nvim'
@@ -102,24 +103,31 @@ hook_add = '''
 # '''
 
 [[plugins]]
-repo = 'catppuccin/nvim'
+repo = "catppuccin/nvim"
 hook_add = '''
   source ~/.config/nvim/lua/colorscheme/_catppuccin.lua
 '''
 
 ############################################################
-# Copilot
+# Coding Agent
 ############################################################
+# [[plugins]]
+# repo = "github/copilot.vim"
+
 [[plugins]]
-repo = 'github/copilot.vim'
+repo = "coder/claudecode.nvim"
+# lua_source は起動キャッシュに入らず2回目以降の起動で動かないので lua_add
+lua_add = '''
+require("claudecode").setup({ terminal = { provider = "native" } })
+'''
 
 ############################################################
 # LSP
 ############################################################
 [[plugins]]
-repo = 'neoclide/coc.nvim'
+repo = "neoclide/coc.nvim"
 merged = false
-rev = 'release'
+rev = "release"
 hook_add = '''
      let g:coc_global_extensions = [
          \'coc-phpls',
@@ -157,58 +165,65 @@ hook_add = '''
      endfunction
  '''
 
+[[plugins]]
+repo = "leoluz/nvim-dap-go"
+rev = "b4421153ead5d726603b02743ea40cf26a51ed5f"  # 2025-07-11時点の最新
+depends = "mfussenegger/nvim-dap"
+hook_add = '''
+  lua require('dap-go').setup()
+'''
+
 ############################################################
 # 補完
 ############################################################
 [[plugins]]
-repo = 'jiangmiao/auto-pairs'
+repo = "jiangmiao/auto-pairs"
 
 [[plugins]]
-repo = 'windwp/nvim-ts-autotag'
-depends = 'nvim-treesitter/nvim-treesitter'
+repo = "windwp/nvim-ts-autotag"
+depends = "nvim-treesitter/nvim-treesitter"
 
 ############################################################
 # Debug
 ############################################################
 [[plugins]]
-repo = 'mfussenegger/nvim-dap'
+repo = "mfussenegger/nvim-dap"
 hook_add = '''
     source ~/.config/nvim/lua/_dap.lua
 '''
 
 [[plugins]]
-repo = 'nvim-neotest/nvim-nio'
+repo = "nvim-neotest/nvim-nio"
 
 [[plugins]]
-repo = 'rcarriga/nvim-dap-ui'
+repo = "rcarriga/nvim-dap-ui"
 depends = "nvim-neotest/nvim-nio"
 hook_add = '''
     source ~/.config/nvim/lua/_dapui.lua
     noremap <silent> <Leader>n :lua require'dapui'.toggle({ reset = true })<CR>
 '''
 
-
 ############################################################
 # DB
 ############################################################
 [[plugins]]
-repo = 'tpope/vim-dadbod'
+repo = "tpope/vim-dadbod"
 
 [[plugins]]
-repo = 'kristijanhusak/vim-dadbod-ui'
+repo = "kristijanhusak/vim-dadbod-ui"
 hook_add = '''
   source ~/.config/nvim/lua/_dadbod.lua
 '''
 
 [[plugins]]
-repo = 'kristijanhusak/vim-dadbod-completion'
+repo = "kristijanhusak/vim-dadbod-completion"
 
 ############################################################
 # Git Lensみたいなやつ
 #   行ごとに直近の編集者・コミットが確認できる
 ############################################################
 [[plugins]]
-repo = 'APZelos/blamer.nvim'
+repo = "APZelos/blamer.nvim"
 hook_add = '''
     noremap <silent><Leader><C-b> :BlamerToggle<CR>
     let g:blamer_template = '<author-time>: <commit-short>: <committer> <summary>'
@@ -221,13 +236,13 @@ hook_add = '''
 # 2. 便利なやつ
 ############################################################
 [[plugins]]
-repo = 'lewis6991/gitsigns.nvim'
+repo = "lewis6991/gitsigns.nvim"
 hook_add = '''
     source ~/.config/nvim/lua/_gitsigns.lua
 '''
 
 [[plugins]]
-repo = 'kdheepak/lazygit.nvim'
+repo = "kdheepak/lazygit.nvim"
 hook_add = '''
     source ~/.config/nvim/lua/_lazygit.lua
     '''
@@ -236,24 +251,23 @@ hook_add = '''
 # Sticky Scroll
 ############################################################
 [[plugins]]
-repo = 'nvim-treesitter/nvim-treesitter'
+repo = "nvim-treesitter/nvim-treesitter"
 merged = false
 hook_post_source = '''
   source ~/.config/nvim/lua/_treesitter.lua
 '''
 
 [[plugins]]
-repo = 'nvim-treesitter/nvim-treesitter-context'
+repo = "nvim-treesitter/nvim-treesitter-context"
 hook_add = '''
     source ~/.config/nvim/lua/_treesitter-context.lua
 '''
-
 
 ############################################################
 # Toggle Term
 ############################################################
 [[plugins]]
-repo = 'akinsho/toggleterm.nvim'
+repo = "akinsho/toggleterm.nvim"
 hook_add = '''
     source ~/.config/nvim/lua/_toggleterm.lua
     '''
@@ -262,7 +276,7 @@ hook_add = '''
 # Smooth Scroll
 ############################################################
 [[plugins]]
-repo = 'karb94/neoscroll.nvim'
+repo = "karb94/neoscroll.nvim"
 hook_add = '''
   source ~/.config/nvim/lua/_neoscroll.lua
   '''
@@ -274,13 +288,13 @@ hook_add = '''
 # repo = 'mg979/vim-visual-multi'
 # hook_add = '''
 
-#   '''
+# '''
 
 ############################################################
 # Commentout
 ############################################################
 [[plugins]]
-repo = 'tpope/vim-commentary'
+repo = "tpope/vim-commentary"
 
 ############################################################
 # ALE
@@ -297,16 +311,17 @@ repo = 'tpope/vim-commentary'
 # Easy Align
 ############################################################
 [[plugins]]
-repo = 'junegunn/vim-easy-align'
+repo = "junegunn/vim-easy-align"
 hook_add = '''
   xmap ga <Plug>(EasyAlign)
   nmap ga <Plug>(EasyAlign)
   '''
+
 ############################################################
 # Easy Align
 ############################################################
 [[plugins]]
-repo = 'kg8m/vim-simple-align'
+repo = "kg8m/vim-simple-align"
 
 ############################################################
 # Which Key
@@ -319,24 +334,24 @@ repo = 'kg8m/vim-simple-align'
 #   animate.vimは使うと動作がバグるっぽいから一旦disable
 ############################################################
 [[plugins]]
-repo = 'camspiers/animate.vim'
+repo = "camspiers/animate.vim"
 
 [[plugins]]
-repo = 'camspiers/lens.vim'
-depends = 'camspiers/animate.vim'
+repo = "camspiers/lens.vim"
+depends = "camspiers/animate.vim"
 hook_add = '''
   let g:lens#disabled_filetypes = ['nerdtree', 'fzf', 'dapui_watches', 'dapui_breakpoints', 'dapui_stacks', 'dapui_scopes', 'dapui_repl']
   let g:lens#animate = 0
   '''
 
 ############################################################
-# vim tmux 
+# vim tmux
 ############################################################
 [[plugins]]
-repo = 'christoomey/vim-tmux-navigator'
+repo = "christoomey/vim-tmux-navigator"
 
 ############################################################
-# camel snake conversion 
+# camel snake conversion
 ############################################################
 # [[plugins]]
 # repo = 'nicwest/vim-camelsnek'
@@ -344,9 +359,9 @@ repo = 'christoomey/vim-tmux-navigator'
 ############################################################
 # LeetCode
 ############################################################
-#[[plugins]]
-#repo = 'ianding1/leetcode.vim'
-#hook_add = '''
+# [[plugins]]
+# repo = 'ianding1/leetcode.vim'
+# hook_add = '''
 #    source ~/.config/nvim/lua/_leetcode.lua
 #    '''
 
@@ -354,28 +369,28 @@ repo = 'christoomey/vim-tmux-navigator'
 # Markdown
 ############################################################
 [[plugins]]
-repo = 'MeanderingProgrammer/render-markdown.nvim'
-depends = ['nvim-tree/nvim-web-devicons', 'nvim-treesitter/nvim-treesitter']
+repo = "MeanderingProgrammer/render-markdown.nvim"
+depends = ["nvim-tree/nvim-web-devicons", "nvim-treesitter/nvim-treesitter"]
 hook_add = '''
   source ~/.config/nvim/lua/_render_markdown.lua
   '''
-#[[plugins]]
-#repo = 'plasticboy/vim-markdown'
+# [[plugins]]
+# repo = 'plasticboy/vim-markdown'
 #
-#[[plugins]]
-#repo = 'previm/previm'
-#hook_add = '''
+# [[plugins]]
+# repo = 'previm/previm'
+# hook_add = '''
 #    autocmd BufRead,BufNewFile *.md  set filetype=markdown
 #    nnoremap <silent> <Leader>p :PrevimOpen<CR>
 #    let g:vim_markdown_folding_disabled=1
 #    let g:previm_enable_realtime=1
-#'''
+# '''
 #
-#[[plugins]]
-#repo = 'tyru/open-browser.vim'
-#[[plugins]]
-#repo = 'iamcco/markdown-preview.nvim'
-#hook_add = '''
+# [[plugins]]
+# repo = 'tyru/open-browser.vim'
+# [[plugins]]
+# repo = 'iamcco/markdown-preview.nvim'
+# hook_add = '''
 #  nnoremap <silent> <C-p> <Plug>MarkdownPreviewToggle<CR>
 #  '''
 
@@ -384,3 +399,11 @@ hook_add = '''
 # hook_add = '''
 #   source ~/.config/nvim/lua/_notify.lua
 #   '''
+
+############################################################
+# CSV
+############################################################
+[[plugins]]
+repo = "hat0uma/csvview.nvim"
+hook_add = '''
+'''

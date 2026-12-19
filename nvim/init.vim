@@ -186,3 +186,6 @@ autocmd BufNewFile,BufRead *.ts set filetype=typescriptreact
 " herdr のペイン移動との統合 (ctrl+h/j/k/l)
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 source ~/.config/nvim/lua/_herdr_navigator.lua
+
+" 選択範囲にコメントを付けて Claude のペインへ送る (<leader>;)
+source ~/.config/nvim/lua/_claude_review.lua

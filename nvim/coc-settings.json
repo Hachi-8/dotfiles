@@ -1,6 +1,6 @@
 {
     "coc.preferences.formatOnSave": true,
-    "coc.preferences.formatOnSaveFiletypes": ["typescript", "typescriptreact", "php", "toml", "sql", "go"],
+    "coc.preferences.formatOnSaveFiletypes": ["typescript", "typescriptreact", "php", "toml", "go"],
     "coc.preferences.hoverTarget": "float",
 
 
@@ -11,7 +11,20 @@
     "typescript.format.enable": false,
 
 
-    "intelephense.environment.phpVersion": "7.3",
+    "intelephense.environment.phpVersion": "7.4",
+    "intelephense.files.exclude": [
+        "**/.git/**",
+        "**/.svn/**",
+        "**/.hg/**",
+        "**/CVS/**",
+        "**/.DS_Store/**",
+        "**/node_modules/**",
+        "**/bower_components/**",
+        "**/vendor/**/{Tests,tests}/**",
+        "**/.history/**",
+        "**/vendor/**/vendor/**",
+        "**/.claude/**"
+    ],
 
     "html.filetypes": [
         "html",
@@ -26,5 +39,10 @@
     "go.goplsOptions": {
       "completeUnimported": true
     },
-    "snippets.ultisnips.pythonPrompt": false
+    "snippets.ultisnips.pythonPrompt": false,
+    "json.schemaDownload.trustedDomains": {
+      "https://www.schemastore.org": true,
+      "https://json.schemastore.org": true,
+      "https://getcomposer.org": true
+    }
 }
