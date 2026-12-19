@@ -1,0 +1,66 @@
+#!/bin/bash
+# macOS のメニューバーは自動で隠す設定にして、全画面の上端をこのバーで置き換える
+# 左: ワークスペース一覧と前面のアプリ名 / 右: Teams・Slack の未読、バッテリー、日時
+# topmost=off なので、上端にマウスを持っていくと macOS のメニューバーがこのバーの上に出る
+sketchybar --bar display=all position=top topmost=off height=32 margin=0 color=0xe01e1e2e
+
+sketchybar --default icon.font="Helvetica Neue:Bold:14.0" \
+                     label.font="Helvetica Neue:Bold:14.0" \
+                     icon.color=0xffffffff \
+                     label.color=0xffffffff
+
+# AeroSpace のワークスペース一覧。切り替えは ~/.aerospace.toml の exec-on-workspace-change から通知される
+sketchybar --add event aerospace_workspace_change
+for sid in 1 2 3 4 5 6 7 8 9; do
+  [ "$sid" = 6 ] && sketchybar --add item ws.sep left --set ws.sep icon="│" icon.color=0x66ffffff label.drawing=off
+  sketchybar --add item "ws.$sid" left \
+             --set "ws.$sid" icon="$sid" \
+                             icon.width=30 \
+                             icon.align=center \
+                             label.drawing=off \
+                             background.corner_radius=6 \
+                             background.height=24 \
+                             padding_left=2 \
+                             padding_right=2 \
+                             click_script="aerospace workspace $sid"
+done
+# 9個まとめて塗り分けるので、イベントを受けるのは見えない1項目だけ
+sketchybar --add item ws.ctl left \
+           --set ws.ctl drawing=off script="$CONFIG_DIR/plugins/workspaces.sh" \
+           --subscribe ws.ctl aerospace_workspace_change system_woke
+
+sketchybar --add item front_app left \
+           --set front_app icon.drawing=off padding_left=12 script='sketchybar --set $NAME label="$INFO"' \
+           --subscribe front_app front_app_switched
+
+# 右側は追加した順に右端から並ぶ
+sketchybar --add item clock right \
+           --set clock update_freq=10 icon.drawing=off padding_right=8 \
+                       script='sketchybar --set $NAME label="$(date "+%-m/%-d(%a) %H:%M")"'
+
+sketchybar --add item battery right \
+           --set battery update_freq=120 icon.drawing=off script="$CONFIG_DIR/plugins/battery.sh" \
+           --subscribe battery power_source_change system_woke
+
+add_badge() { # $1=item名 $2=アプリ名 $3=バンドルID
+  sketchybar --add item "$1" right \
+             --set "$1" update_freq=5 \
+                        script="$CONFIG_DIR/plugins/badge.sh '$2'" \
+                        click_script="open -a '$2'" \
+                        icon.background.image="app.$3" \
+                        icon.background.image.scale=0.8 \
+                        icon.background.drawing=on \
+                        icon.width=dynamic \
+                        icon.padding_left=6 \
+                        label.padding_left=4 \
+                        label.padding_right=8 \
+                        background.corner_radius=6 \
+                        background.height=26 \
+                        padding_left=3 \
+                        padding_right=3
+}
+# 右端から並ぶので、Teams を左に置くため Slack を先に足す
+add_badge slack "Slack" com.tinyspeck.slackmacgap
+add_badge teams "Microsoft Teams" com.microsoft.teams2
+
+sketchybar --update
