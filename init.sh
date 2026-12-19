@@ -21,6 +21,9 @@ link starship/starship.toml ~/.config/starship.toml
 # tmux
 link tmux/tmux.conf ~/.tmux.conf
 
+# aeroSpace
+link aeroSpace/config.toml  ~/.aerospace.toml
+
 # herdr
 link herdr/config.toml ~/.config/herdr/config.toml
 link herdr/bin/herdr-nav ~/.config/herdr/bin/herdr-nav

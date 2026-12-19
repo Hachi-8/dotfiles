@@ -72,6 +72,9 @@ brew "the_silver_searcher"
 brew "zlib"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
+# Lightweight window border system for macOS (JankyBorders)
+tap "felixkratz/formulae"
+brew "felixkratz/formulae/borders"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
